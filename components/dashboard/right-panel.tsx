@@ -33,10 +33,10 @@ export function RightPanel() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.1 }}
-                className="rounded-[2rem] bg-[#09090b] p-1 border border-white/5 relative mb-6 group hover:shadow-[0_0_40px_-10px_rgba(99,102,241,0.25)] hover:border-indigo-500/20 transition-all duration-500"
+                className="rounded-[2rem] bg-[#09090b] p-1 border border-white/5 relative mb-6 group hover:shadow-[0_0_40px_-15px_rgba(255,255,255,0.12)] hover:border-white/10 transition-all duration-500"
             >
                 {/* Glow behind */}
-                <div className="absolute inset-0 bg-indigo-500/5 blur-xl rounded-[2rem] -z-10 group-hover:bg-indigo-500/10 transition-all duration-500" />
+                <div className="absolute inset-0 bg-white/[0.02] blur-xl rounded-[2rem] -z-10 group-hover:bg-white/[0.04] transition-all duration-500" />
 
                 {/* Shimmer effect */}
                 <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/5 to-transparent rounded-[2rem] pointer-events-none" />
@@ -88,7 +88,7 @@ export function RightPanel() {
                             <motion.div
                                 animate={{ rotate: [0, 360] }}
                                 transition={{ repeat: Infinity, duration: 10, ease: "linear" }}
-                                className="h-8 w-8 bg-[#18181b] rounded-lg flex items-center justify-center border border-white/5 group-hover/status:shadow-[0_0_15px_-3px_rgba(99,102,241,0.5)] transition-all"
+                                className="h-8 w-8 bg-[#18181b] rounded-lg flex items-center justify-center border border-white/5 group-hover/status:shadow-[0_0_15px_-5px_rgba(255,255,255,0.15)] transition-all"
                             >
                                 <Cpu className="h-4 w-4 text-indigo-400" />
                             </motion.div>
@@ -98,7 +98,7 @@ export function RightPanel() {
                             </div>
                         </div>
                         <motion.div whileHover={{ rotate: 180 }} transition={{ duration: 0.3 }}>
-                            <Button size="icon" variant="outline" className="h-8 w-8 rounded-lg border-[#27272a] bg-transparent hover:bg-[#27272a] hover:border-indigo-500/50 transition-all">
+                            <Button size="icon" variant="outline" className="h-8 w-8 rounded-lg border-[#27272a] bg-transparent hover:bg-[#27272a] hover:border-white/20 transition-all">
                                 <RotateCw className="h-3 w-3 text-[#71717a]" />
                             </Button>
                         </motion.div>
@@ -108,7 +108,7 @@ export function RightPanel() {
                     <div className="space-y-3 mb-6">
                         <motion.div
                             whileHover={{ scale: 1.01 }}
-                            className="bg-[#18181b] rounded-2xl p-4 border border-white/5 hover:border-indigo-500/30 hover:shadow-[0_0_20px_-8px_rgba(99,102,241,0.3)] transition-all duration-300 cursor-pointer group/input"
+                            className="bg-[#18181b] rounded-2xl p-4 border border-white/5 hover:border-white/15 hover:shadow-[0_0_20px_-10px_rgba(255,255,255,0.15)] transition-all duration-300 cursor-pointer group/input"
                         >
                             <div className="flex justify-between items-center mb-2">
                                 <span className="text-xs text-[#71717a]">Primary Route</span>
@@ -138,7 +138,7 @@ export function RightPanel() {
 
                         <motion.div
                             whileHover={{ scale: 1.01 }}
-                            className="bg-[#18181b] rounded-2xl p-4 border border-white/5 pt-6 hover:border-green-500/30 hover:shadow-[0_0_20px_-8px_rgba(34,197,94,0.3)] transition-all duration-300 cursor-pointer"
+                            className="bg-[#18181b] rounded-2xl p-4 border border-white/5 pt-6 hover:border-white/15 hover:shadow-[0_0_20px_-10px_rgba(255,255,255,0.12)] transition-all duration-300 cursor-pointer"
                         >
                             <div className="flex justify-between items-center mb-2">
                                 <span className="text-xs text-[#71717a]">Agent Focus</span>
@@ -175,12 +175,12 @@ export function RightPanel() {
                             <motion.div
                                 animate={{ opacity: [0.3, 0.6, 0.3] }}
                                 transition={{ repeat: Infinity, duration: 2 }}
-                                className="absolute top-1/2 -translate-y-1/2 w-20 h-10 bg-indigo-500/20 blur-xl rounded-full"
+                                className="absolute top-1/2 -translate-y-1/2 w-20 h-10 bg-white/10 blur-xl rounded-full"
                                 style={{ left: `${riskThreshold}%`, transform: 'translateX(-50%) translateY(-50%)' }}
                             />
 
                             <motion.div
-                                className="absolute top-0 left-0 h-full bg-gradient-to-r from-transparent via-indigo-500 to-white rounded-full"
+                                className="absolute top-0 left-0 h-full bg-gradient-to-r from-zinc-700 via-zinc-400 to-white rounded-full"
                                 style={{ width: `${riskThreshold}%` }}
                                 layout
                                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
@@ -215,7 +215,7 @@ export function RightPanel() {
 
                     {/* Action Button */}
                     <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                        <Button className="w-full bg-indigo-600 hover:bg-indigo-500 text-white h-12 rounded-xl font-bold shadow-lg shadow-indigo-500/20 transition-all active:scale-[0.98] relative overflow-hidden group/btn">
+                        <Button className="w-full bg-zinc-800 hover:bg-zinc-700 text-white h-12 rounded-xl font-bold shadow-lg shadow-black/20 transition-all active:scale-[0.98] relative overflow-hidden group/btn border border-white/10 hover:border-white/20">
                             <span className="relative z-10 flex items-center gap-2">
                                 Run Analysis <Zap className="h-4 w-4" />
                             </span>
@@ -231,7 +231,7 @@ export function RightPanel() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="rounded-[2rem] bg-[#09090b] border border-white/5 p-6 flex-1 min-h-[200px] flex flex-col justify-between group hover:shadow-[0_0_40px_-10px_rgba(34,197,94,0.2)] hover:border-green-500/20 transition-all duration-500"
+                className="rounded-[2rem] bg-[#09090b] border border-white/5 p-6 flex-1 min-h-[200px] flex flex-col justify-between group hover:shadow-[0_0_40px_-15px_rgba(255,255,255,0.1)] hover:border-white/10 transition-all duration-500"
             >
                 {/* Shimmer */}
                 <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/[0.02] to-transparent pointer-events-none rounded-[2rem]" />

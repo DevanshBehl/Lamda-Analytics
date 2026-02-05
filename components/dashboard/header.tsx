@@ -19,10 +19,10 @@ export function DashboardHeader() {
 
             {/* Search Bar */}
             <div className="flex-1 max-w-xl mx-8 relative group">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#71717a] group-focus-within:text-indigo-400 transition-colors" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#71717a] group-focus-within:text-zinc-300 transition-colors" />
                 <Input
                     placeholder="Search nodes, routes, or agents..."
-                    className="w-full h-11 pl-11 bg-[#18181b] border-none rounded-2xl text-sm placeholder:text-[#52525b] focus-visible:ring-1 focus-visible:ring-indigo-500 transition-all duration-300 hover:shadow-[0_0_20px_-5px_rgba(99,102,241,0.3)]"
+                    className="w-full h-11 pl-11 bg-[#18181b] border-none rounded-2xl text-sm placeholder:text-[#52525b] focus-visible:ring-1 focus-visible:ring-zinc-500 transition-all duration-300 hover:shadow-[0_0_20px_-8px_rgba(255,255,255,0.15)]"
                 />
                 <div className="absolute right-3 top-1/2 -translate-y-1/2 flex gap-1">
                     <kbd className="pointer-events-none inline-flex h-6 select-none items-center gap-1 rounded bg-[#27272a] px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
@@ -37,7 +37,7 @@ export function DashboardHeader() {
                     <Button
                         variant="ghost"
                         size="icon"
-                        className="h-10 w-10 rounded-xl bg-[#18181b] text-[#71717a] hover:text-white relative overflow-hidden group transition-all duration-300 hover:shadow-[0_0_20px_-5px_rgba(99,102,241,0.4)]"
+                        className="h-10 w-10 rounded-xl bg-[#18181b] text-[#71717a] hover:text-white relative overflow-hidden group transition-all duration-300 hover:shadow-[0_0_20px_-8px_rgba(255,255,255,0.15)]"
                     >
                         <Bell className="h-5 w-5 relative z-10" />
                         {/* Notification dot */}
@@ -48,7 +48,7 @@ export function DashboardHeader() {
                 </motion.div>
                 <motion.div
                     whileHover={{ scale: 1.02 }}
-                    className="flex items-center gap-3 bg-[#18181b] px-3 py-1.5 rounded-xl border border-white/5 cursor-pointer relative overflow-hidden group transition-all duration-300 hover:shadow-[0_0_25px_-5px_rgba(34,197,94,0.3)] hover:border-green-500/30"
+                    className="flex items-center gap-3 bg-[#18181b] px-3 py-1.5 rounded-xl border border-white/5 cursor-pointer relative overflow-hidden group transition-all duration-300 hover:shadow-[0_0_25px_-8px_rgba(255,255,255,0.15)] hover:border-white/15"
                 >
                     <div className="text-right relative z-10">
                         <div className="text-xs font-bold text-white">LAMDA System</div>
@@ -57,7 +57,7 @@ export function DashboardHeader() {
                             Active • 7 Agents
                         </div>
                     </div>
-                    <div className="h-7 w-7 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 border-2 border-[#18181b] flex items-center justify-center">
+                    <div className="h-7 w-7 rounded-full bg-gradient-to-r from-zinc-500 to-zinc-300 border-2 border-[#18181b] flex items-center justify-center">
                         <span className="text-[8px] font-bold text-white">λ</span>
                     </div>
                     {/* Shimmer effect */}

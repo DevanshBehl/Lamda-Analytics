@@ -29,11 +29,11 @@ export function MetricCard({
         <motion.div
             whileHover={{ y: -5, scale: 1.02 }}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            className="relative overflow-hidden rounded-[2rem] bg-[#09090b] border border-white/5 p-6 h-64 flex flex-col justify-between group cursor-pointer hover:shadow-[0_0_40px_-10px_rgba(99,102,241,0.3)] hover:border-indigo-500/20 transition-all duration-500"
+            className="relative overflow-hidden rounded-[2rem] bg-[#09090b] border border-white/5 p-6 h-64 flex flex-col justify-between group cursor-pointer hover:shadow-[0_0_40px_-15px_rgba(255,255,255,0.15)] hover:border-white/10 transition-all duration-500"
         >
             {/* Glow Effect */}
             <div
-                className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-white/5 to-transparent rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none group-hover:from-indigo-500/20 group-hover:w-40 group-hover:h-40 transition-all duration-500"
+                className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-white/5 to-transparent rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none group-hover:from-white/10 group-hover:w-40 group-hover:h-40 transition-all duration-500"
             />
 
             {/* Shimmer Effect */}
@@ -44,7 +44,7 @@ export function MetricCard({
                 <div className="flex items-center gap-3">
                     <motion.div
                         whileHover={{ rotate: 10 }}
-                        className="h-10 w-10 rounded-full bg-[#18181b] border border-white/5 flex items-center justify-center group-hover:shadow-[0_0_15px_-3px_rgba(99,102,241,0.4)] transition-all duration-300"
+                        className="h-10 w-10 rounded-full bg-[#18181b] border border-white/5 flex items-center justify-center group-hover:shadow-[0_0_15px_-5px_rgba(255,255,255,0.2)] transition-all duration-300"
                     >
                         {icon}
                     </motion.div>

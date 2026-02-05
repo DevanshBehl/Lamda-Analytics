@@ -20,23 +20,23 @@ export function LiveUpdates() {
                         <span className="text-xs text-[#52525b] font-medium">Real-time • Last sync: 30s ago</span>
                     </div>
                     <h2 className="text-3xl font-bold text-white tracking-tight">
-                        Risk <span className="text-gradient bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Intelligence</span>
+                        Risk <span className="text-gradient bg-gradient-to-r from-zinc-300 to-zinc-500 bg-clip-text text-transparent">Intelligence</span>
                     </h2>
                 </div>
 
                 <div className="flex gap-2">
                     <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                        <Button variant="outline" size="sm" className="h-8 border-[#27272a] bg-transparent text-[#a1a1aa] hover:text-white text-xs hover:border-indigo-500/50 hover:shadow-[0_0_15px_-5px_rgba(99,102,241,0.4)] transition-all duration-300">
+                        <Button variant="outline" size="sm" className="h-8 border-[#27272a] bg-transparent text-[#a1a1aa] hover:text-white text-xs hover:border-white/20 hover:shadow-[0_0_15px_-6px_rgba(255,255,255,0.15)] transition-all duration-300">
                             All Regions <ChevronDown className="ml-2 h-3 w-3" />
                         </Button>
                     </motion.div>
                     <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                        <Button variant="outline" size="sm" className="h-8 border-[#27272a] bg-transparent text-[#a1a1aa] hover:text-white text-xs hover:border-indigo-500/50 hover:shadow-[0_0_15px_-5px_rgba(99,102,241,0.4)] transition-all duration-300">
+                        <Button variant="outline" size="sm" className="h-8 border-[#27272a] bg-transparent text-[#a1a1aa] hover:text-white text-xs hover:border-white/20 hover:shadow-[0_0_15px_-6px_rgba(255,255,255,0.15)] transition-all duration-300">
                             Critical Routes <ChevronDown className="ml-2 h-3 w-3" />
                         </Button>
                     </motion.div>
                     <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                        <Button variant="outline" size="sm" className="h-8 border-[#27272a] bg-transparent text-[#a1a1aa] hover:text-white text-xs hover:border-indigo-500/50 hover:shadow-[0_0_15px_-5px_rgba(99,102,241,0.4)] transition-all duration-300">
+                        <Button variant="outline" size="sm" className="h-8 border-[#27272a] bg-transparent text-[#a1a1aa] hover:text-white text-xs hover:border-white/20 hover:shadow-[0_0_15px_-6px_rgba(255,255,255,0.15)] transition-all duration-300">
                             24H <ChevronDown className="ml-2 h-3 w-3" />
                         </Button>
                     </motion.div>

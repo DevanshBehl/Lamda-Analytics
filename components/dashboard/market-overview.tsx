@@ -35,7 +35,7 @@ export function MarketOverview() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="rounded-[2rem] bg-[#09090b] border border-white/5 p-6 overflow-hidden relative group hover:shadow-[0_0_50px_-15px_rgba(99,102,241,0.2)] transition-all duration-500"
+            className="rounded-[2rem] bg-[#09090b] border border-white/5 p-6 overflow-hidden relative group hover:shadow-[0_0_50px_-20px_rgba(255,255,255,0.12)] hover:border-white/10 transition-all duration-500"
         >
             {/* Shimmer overlay */}
             <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1500 bg-gradient-to-r from-transparent via-white/[0.02] to-transparent pointer-events-none" />
@@ -61,7 +61,7 @@ export function MarketOverview() {
                                 className={cn(
                                     "rounded-full text-xs h-8 px-4 transition-all duration-300",
                                     i === 0
-                                        ? "bg-[#3f3f46] text-white shadow-[0_0_15px_-5px_rgba(99,102,241,0.4)]"
+                                        ? "bg-[#3f3f46] text-white shadow-[0_0_15px_-5px_rgba(255,255,255,0.15)]"
                                         : "text-[#71717a] hover:text-white hover:bg-[#27272a]"
                                 )}
                             >
@@ -109,12 +109,12 @@ export function MarketOverview() {
                                     <div className="flex items-center gap-3">
                                         <motion.div
                                             whileHover={{ scale: 1.1, rotate: 5 }}
-                                            className="h-8 w-8 rounded-full bg-[#18181b] flex items-center justify-center text-[10px] font-bold text-white border border-white/5 group-hover/row:shadow-[0_0_10px_-3px_rgba(99,102,241,0.5)] transition-all duration-300"
+                                            className="h-8 w-8 rounded-full bg-[#18181b] flex items-center justify-center text-[10px] font-bold text-white border border-white/5 group-hover/row:shadow-[0_0_10px_-3px_rgba(255,255,255,0.2)] transition-all duration-300"
                                         >
                                             <Ship className="h-4 w-4" />
                                         </motion.div>
                                         <div>
-                                            <div className="text-sm font-bold text-white leading-none group-hover/row:text-indigo-300 transition-colors">{node.name}</div>
+                                            <div className="text-sm font-bold text-white leading-none group-hover/row:text-zinc-100 transition-colors">{node.name}</div>
                                             <div className="text-[10px] text-[#71717a] mt-1">{node.region}</div>
                                         </div>
                                     </div>
