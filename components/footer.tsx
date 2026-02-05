@@ -1,136 +1,135 @@
+"use client";
+
 import Link from "next/link";
-import { Activity, Github, Linkedin, Twitter } from "lucide-react";
+import { motion } from "framer-motion";
 
 const footerLinks = {
     product: [
-        { href: "#features", label: "Features" },
         { href: "/dashboard", label: "Dashboard" },
+        { href: "#features", label: "Features" },
         { href: "#pricing", label: "Pricing" },
-        { href: "#integrations", label: "Integrations" },
     ],
     resources: [
-        { href: "#docs", label: "Documentation" },
-        { href: "#api", label: "API Reference" },
-        { href: "#guides", label: "Guides" },
-        { href: "#status", label: "System Status" },
+        { href: "#docs", label: "Docs" },
+        { href: "#changelog", label: "Changelog" },
+        { href: "#press", label: "Press" },
+        { href: "#releases", label: "Releases" },
     ],
     company: [
-        { href: "#about", label: "About" },
         { href: "#blog", label: "Blog" },
-        { href: "#careers", label: "Careers" },
-        { href: "#contact", label: "Contact" },
+        { href: "#pricing", label: "Pricing" },
+        { href: "#use-cases", label: "Use Cases" },
     ],
 };
 
-const socialLinks = [
-    { href: "https://twitter.com", icon: Twitter, label: "Twitter" },
-    { href: "https://github.com", icon: Github, label: "GitHub" },
-    { href: "https://linkedin.com", icon: Linkedin, label: "LinkedIn" },
-];
-
 export function Footer() {
     return (
-        <footer className="border-t border-border bg-background">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                    {/* Brand */}
-                    <div className="col-span-2 md:col-span-1">
-                        <Link href="/" className="flex items-center gap-2">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-                                <Activity className="h-5 w-5 text-primary-foreground" />
-                            </div>
-                            <span className="text-lg font-semibold">Lamda Analytics</span>
-                        </Link>
-                        <p className="mt-4 text-sm text-muted-foreground">
-                            Predict supply chain chaos before it happens with AI-powered risk
-                            intelligence.
-                        </p>
-                        {/* Social Links */}
-                        <div className="flex gap-4 mt-6">
-                            {socialLinks.map((social) => (
-                                <a
-                                    key={social.label}
-                                    href={social.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-muted-foreground hover:text-foreground transition-colors"
-                                    aria-label={social.label}
+        <footer className="bg-white text-black relative overflow-hidden">
+            {/* Top section with links */}
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    {/* Tagline */}
+                    <div className="md:col-span-1">
+                        <motion.h3
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="text-3xl md:text-4xl font-light text-black mb-4"
+                        >
+                            Predict the future
+                        </motion.h3>
+                    </div>
+
+                    {/* Links */}
+                    <div className="md:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-8">
+                        {/* Product Links */}
+                        <div>
+                            {footerLinks.product.map((link) => (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className="block text-sm text-zinc-600 hover:text-black transition-colors mb-2"
                                 >
-                                    <social.icon className="h-5 w-5" />
-                                </a>
+                                    {link.label}
+                                </Link>
+                            ))}
+                        </div>
+
+                        {/* Resources Links */}
+                        <div>
+                            {footerLinks.resources.map((link) => (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className="block text-sm text-zinc-600 hover:text-black transition-colors mb-2"
+                                >
+                                    {link.label}
+                                </Link>
+                            ))}
+                        </div>
+
+                        {/* Company Links */}
+                        <div>
+                            {footerLinks.company.map((link) => (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className="block text-sm text-zinc-600 hover:text-black transition-colors mb-2"
+                                >
+                                    {link.label}
+                                </Link>
                             ))}
                         </div>
                     </div>
-
-                    {/* Product Links */}
-                    <div>
-                        <h3 className="text-sm font-semibold mb-4">Product</h3>
-                        <ul className="space-y-3">
-                            {footerLinks.product.map((link) => (
-                                <li key={link.href}>
-                                    <Link
-                                        href={link.href}
-                                        className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                                    >
-                                        {link.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Resources Links */}
-                    <div>
-                        <h3 className="text-sm font-semibold mb-4">Resources</h3>
-                        <ul className="space-y-3">
-                            {footerLinks.resources.map((link) => (
-                                <li key={link.href}>
-                                    <Link
-                                        href={link.href}
-                                        className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                                    >
-                                        {link.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Company Links */}
-                    <div>
-                        <h3 className="text-sm font-semibold mb-4">Company</h3>
-                        <ul className="space-y-3">
-                            {footerLinks.company.map((link) => (
-                                <li key={link.href}>
-                                    <Link
-                                        href={link.href}
-                                        className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                                    >
-                                        {link.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
                 </div>
+            </div>
 
-                {/* Bottom Bar */}
-                <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4">
-                    <p className="text-sm text-muted-foreground">
-                        © {new Date().getFullYear()} Lamda Analytics. All rights reserved.
+            {/* Giant LAMDA Analytics Text - Antigravity Style */}
+            <div className="relative overflow-hidden py-8">
+                <motion.div
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8 }}
+                    className="text-center"
+                >
+                    <h2 className="text-[12vw] md:text-[14vw] lg:text-[16vw] font-black text-black leading-none tracking-tighter select-none whitespace-nowrap">
+                        <span className="font-black">LAMDA</span>
+                        <span className="font-light">Analytics</span>
+                    </h2>
+                </motion.div>
+            </div>
+
+            {/* Bottom Bar */}
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-zinc-200">
+                <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p className="text-sm text-zinc-500">
+                        LAMDA
                     </p>
                     <div className="flex gap-6">
                         <Link
-                            href="#privacy"
-                            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                            href="#about"
+                            className="text-sm text-zinc-500 hover:text-black transition-colors"
                         >
-                            Privacy Policy
+                            About LAMDA
+                        </Link>
+                        <Link
+                            href="#products"
+                            className="text-sm text-zinc-500 hover:text-black transition-colors"
+                        >
+                            Products
+                        </Link>
+                        <Link
+                            href="#privacy"
+                            className="text-sm text-zinc-500 hover:text-black transition-colors"
+                        >
+                            Privacy
                         </Link>
                         <Link
                             href="#terms"
-                            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                            className="text-sm text-zinc-500 hover:text-black transition-colors"
                         >
-                            Terms of Service
+                            Terms
                         </Link>
                     </div>
                 </div>

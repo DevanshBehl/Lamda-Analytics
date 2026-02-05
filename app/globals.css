@@ -116,6 +116,50 @@
   }
 }
 
+/* Spotlight Animation */
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
+}
+
+.animate-spotlight {
+  animation: spotlight 2s ease .75s 1 forwards;
+}
+
+/* Text Reveal Animation */
+@keyframes text-reveal {
+  0% {
+    background-size: 0% 100%;
+  }
+
+  100% {
+    background-size: 100% 100%;
+  }
+}
+
+.animate-text-reveal {
+  background-repeat: no-repeat;
+  background-position: left center;
+  animation: text-reveal 1.5s ease forwards;
+}
+
+/* Gradient Text with Animation */
+.gradient-text-animated {
+  background: linear-gradient(90deg, #ffffff, #a1a1aa, #ffffff);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s ease infinite;
+}
+
 /* Custom Effects from Image */
 
 /* 1. Subtle Purple Glow */

@@ -1,16 +1,20 @@
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/landing/hero";
-import { RouteDemo } from "@/components/landing/route-demo";
-import { Features } from "@/components/landing/features";
+import { FeaturesCards } from "@/components/landing/features-cards";
+import { CTASection } from "@/components/landing/cta-section";
+import { TeamSection } from "@/components/landing/team-section";
+import { RevealSection } from "@/components/landing/reveal-section";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-black">
       <Navbar />
       <Hero />
-      <RouteDemo />
-      <Features />
+      <FeaturesCards />
+      <CTASection />
+      <TeamSection />
+      <RevealSection />
       <Footer />
     </main>
   );
