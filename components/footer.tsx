@@ -93,8 +93,8 @@ export function Footer() {
                     transition={{ duration: 0.8 }}
                     className="text-center"
                 >
-                    <h2 className="text-[12vw] md:text-[14vw] lg:text-[16vw] font-black text-black leading-none tracking-tighter select-none whitespace-nowrap">
-                        <span className="font-black">LAMDA</span>
+                    <h2 className="text-[12vw] md:text-[12vw] lg:text-[13vw] font-black text-black leading-none tracking-tighter select-none whitespace-nowrap">
+                        <span className="font-black">LAMDA </span>
                         <span className="font-light">Analytics</span>
                     </h2>
                 </motion.div>

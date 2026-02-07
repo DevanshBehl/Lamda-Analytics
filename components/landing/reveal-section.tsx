@@ -23,10 +23,12 @@ export function RevealSection() {
                     viewport={{ once: true }}
                     transition={{ delay: 0.2, duration: 0.5 }}
                 >
-                    <TextRevealCard
-                        text="You know the shipment routes"
-                        revealText="We predict their vulnerabilities"
-                    />
+                    <div className="flex justify-center">
+                        <TextRevealCard
+                            text="You know the shipment routes"
+                            revealText="We predict their vulnerabilities"
+                        />
+                    </div>
                 </motion.div>
             </div>
         </section>

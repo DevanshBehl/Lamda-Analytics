@@ -3,27 +3,32 @@ import React from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-export const HoverBorderGradient = ({
-    children,
-    containerClassName,
-    className,
-    as: Tag = "button",
-    duration = 1,
-    clockwise = true,
-    ...props
-}: React.PropsWithChildren<{
-    as?: React.ElementType;
+type HoverBorderGradientProps<T extends React.ElementType = "button"> = {
+    as?: T;
     containerClassName?: string;
     className?: string;
     duration?: number;
     clockwise?: boolean;
-} & React.HTMLAttributes<HTMLElement>>) => {
+    children?: React.ReactNode;
+} & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className">;
+
+export const HoverBorderGradient = <T extends React.ElementType = "button">({
+    children,
+    containerClassName,
+    className,
+    as,
+    duration = 1,
+    clockwise = true,
+    ...props
+}: HoverBorderGradientProps<T>) => {
+    const Component = (as || "button") as React.ElementType;
     const gradientClassName = clockwise
         ? "from-transparent via-white to-transparent"
         : "from-transparent via-white to-transparent";
 
     return (
-        <Tag
+        //@ts-ignore
+        <Component
             className={cn(
                 "relative flex rounded-full p-[1px] overflow-hidden bg-black/20 backdrop-blur-xl transition-all duration-300 hover:shadow-[0_0_30px_-10px_rgba(255,255,255,0.3)]",
                 containerClassName
@@ -55,6 +60,6 @@ export const HoverBorderGradient = ({
             >
                 {children}
             </div>
-        </Tag>
+        </Component>
     );
 };

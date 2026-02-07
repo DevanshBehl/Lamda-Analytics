@@ -1,6 +1,6 @@
 "use client";
 
-import { FlipWords } from "@/components/ui/text-flip";
+import { FlipWords } from "@/components/ui/flip-words";
 import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";

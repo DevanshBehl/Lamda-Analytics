@@ -8,25 +8,25 @@ const founders = [
         id: 1,
         name: "Devansh Behl",
         designation: "Co-Founder",
-        image: "https://api.dicebear.com/7.x/avataaars/svg?seed=devansh&backgroundColor=1a1a1a",
+        image: "https://ui-avatars.com/api/?name=Devansh+Behl&background=18181b&color=fff&size=128",
     },
     {
         id: 2,
         name: "Lay Gupta",
         designation: "Co-Founder",
-        image: "https://api.dicebear.com/7.x/avataaars/svg?seed=lay&backgroundColor=1a1a1a",
+        image: "https://ui-avatars.com/api/?name=Lay+Gupta&background=18181b&color=fff&size=128",
     },
     {
         id: 3,
         name: "Mayan Sharma",
         designation: "Co-Founder",
-        image: "https://api.dicebear.com/7.x/avataaars/svg?seed=mayan&backgroundColor=1a1a1a",
+        image: "https://ui-avatars.com/api/?name=Mayan+Sharma&background=18181b&color=fff&size=128",
     },
     {
         id: 4,
         name: "Aditya Takuli",
         designation: "Co-Founder",
-        image: "https://api.dicebear.com/7.x/avataaars/svg?seed=aditya&backgroundColor=1a1a1a",
+        image: "https://ui-avatars.com/api/?name=Aditya+Takuli&background=18181b&color=fff&size=128",
     },
 ];
 
@@ -59,7 +59,7 @@ export function TeamSection() {
                     transition={{ delay: 0.2, duration: 0.5 }}
                     className="flex justify-center"
                 >
-                    <AnimatedTooltip items={founders} className="gap-6" />
+                    <AnimatedTooltip items={founders} />
                 </motion.div>
 
                 <motion.p
