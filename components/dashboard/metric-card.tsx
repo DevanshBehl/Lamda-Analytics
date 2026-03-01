@@ -27,41 +27,62 @@ export function MetricCard({
 }: MetricCardProps) {
     return (
         <motion.div
-            whileHover={{ y: -5 }}
-            className="relative overflow-hidden rounded-[2rem] bg-[#09090b] border border-white/5 p-6 h-64 flex flex-col justify-between group"
+            whileHover={{ y: -5, scale: 1.02 }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            className="relative overflow-hidden rounded-[2rem] bg-[#09090b] border border-white/5 p-6 h-64 flex flex-col justify-between group cursor-pointer hover:shadow-[0_0_40px_-15px_rgba(255,255,255,0.15)] hover:border-white/10 transition-all duration-500"
         >
             {/* Glow Effect */}
             <div
-                className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-white/5 to-transparent rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none group-hover:from-white/10 transition-colors"
+                className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-white/5 to-transparent rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none group-hover:from-white/10 group-hover:w-40 group-hover:h-40 transition-all duration-500"
             />
+
+            {/* Shimmer Effect */}
+            <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/5 to-transparent pointer-events-none" />
 
             {/* Header */}
             <div className="flex justify-between items-start z-10">
                 <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-[#18181b] border border-white/5 flex items-center justify-center">
+                    <motion.div
+                        whileHover={{ rotate: 10 }}
+                        className="h-10 w-10 rounded-full bg-[#18181b] border border-white/5 flex items-center justify-center group-hover:shadow-[0_0_15px_-5px_rgba(255,255,255,0.2)] transition-all duration-300"
+                    >
                         {icon}
-                    </div>
+                    </motion.div>
                     <div>
                         <div className="text-xs text-muted-foreground font-medium uppercase tracking-wider">{subtitle}</div>
                         <div className="text-sm font-bold text-white">{title}</div>
                     </div>
                 </div>
-                <button className="text-muted-foreground hover:text-white transition-colors">
+                <motion.button
+                    whileHover={{ scale: 1.1, rotate: 90 }}
+                    whileTap={{ scale: 0.9 }}
+                    className="text-muted-foreground hover:text-white transition-colors"
+                >
                     <MoreVertical className="h-5 w-5" />
-                </button>
+                </motion.button>
             </div>
 
             {/* Main Value */}
             <div className="z-10 mt-4">
-                <div className="text-xs text-muted-foreground mb-1">Current Score</div>
-                <div className="text-3xl font-extrabold tracking-tight text-white">{value}</div>
-                <div className={cn(
-                    "inline-flex items-center gap-1 mt-2 px-2 py-1 rounded-full text-xs font-bold w-fit",
-                    isPositive ? "bg-green-500/10 text-green-400" : "bg-red-500/10 text-red-400"
-                )}>
+                <div className="text-xs text-muted-foreground mb-1">Risk Score</div>
+                <motion.div
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    className="text-3xl font-extrabold tracking-tight text-white"
+                >
+                    {value}
+                </motion.div>
+                <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    className={cn(
+                        "inline-flex items-center gap-1 mt-2 px-2 py-1 rounded-full text-xs font-bold w-fit cursor-pointer",
+                        isPositive ? "bg-green-500/10 text-green-400 hover:bg-green-500/20" : "bg-red-500/10 text-red-400 hover:bg-red-500/20",
+                        "transition-all duration-300"
+                    )}
+                >
                     {isPositive ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
                     {change}
-                </div>
+                </motion.div>
             </div>
 
             {/* Chart */}
@@ -77,17 +98,24 @@ export function MetricCard({
                             <stop offset="100%" stopColor={chartColor} stopOpacity="0" />
                         </linearGradient>
                     </defs>
-                    <path
+                    <motion.path
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 2, ease: "easeInOut" }}
                         d={chartPath}
                         fill={`url(#gradient-${title})`}
                         stroke="none"
                     />
-                    <path
-                        d={chartPath.replace("V 40 H 0 Z", "")} // Simplified line extraction (assuming path closes at bottom)
+                    <motion.path
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 2, ease: "easeInOut" }}
+                        d={chartPath.replace("V 40 H 0 Z", "")}
                         fill="none"
                         stroke={chartColor}
                         strokeWidth="2"
                         vectorEffect="non-scaling-stroke"
+                        className="drop-shadow-[0_0_8px_currentColor]"
                     />
                 </svg>
             </div>
